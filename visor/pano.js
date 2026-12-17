@@ -1,4 +1,4 @@
-const cfg={"brand": "IMS", "project": "Visita virtual", "name": "Salón · Comedor · Cocina", "image": "img/0.webp", "yaw": -13, "pitch": -6, "hfov": 100, "min": 35, "max": 110, "maxPitch": 90, "speed": 4, "inertia": 0.91, "auto": false, "hideAfter": 6500, "views": [["Salón", 98, -13], ["Comedor", -81, -19], ["Cocina", -13, -6], ["Terraza", 165, -6]], "scenes": [{"label": "Zona de día", "file": "interior.jpg", "views": [["Salón", 98, -13], ["Comedor", -81, -19], ["Cocina", -13, -6], ["Terraza", 165, -6]], "yaw": -13, "pitch": -6, "src": "img/0.webp", "thumb": "img/m0.webp"}, {"label": "Salón", "file": "1.jpg", "views": [["Salón", -32, -14], ["Comedor", -72, -10], ["Porche", -139, -6]], "yaw": -32, "pitch": -14, "src": "img/1.webp", "thumb": "img/m1.webp"}, {"label": "Escalera", "file": "2.jpg", "views": [["Subida", 1, -5], ["Comedor", -124, -12], ["Salón", 157, -12]], "yaw": 1, "pitch": -5, "src": "img/2.webp", "thumb": "img/m2.webp"}, {"label": "Rellano", "file": "3.jpg", "views": [["Rellano", 164, -13], ["Puertas", 93, -10]], "yaw": 164, "pitch": -13, "src": "img/3.webp", "thumb": "img/m3.webp"}, {"label": "Pasillo", "file": "0.jpg", "views": [["Pasillo", 0, -6], ["Terraza", 178, -5]], "yaw": 0, "pitch": -6, "src": "img/4.webp", "thumb": "img/m4.webp"}, {"label": "Sala acristalada", "file": "4.jpg", "views": [["Mampara", 6, -8], ["Butacas", 42, -26], ["Ventana", -104, -10]], "yaw": 6, "pitch": -8, "src": "img/5.webp", "thumb": "img/m5.webp"}, {"label": "Sala con sofá", "file": "5.jpg", "views": [["Sofá", 165, -14], ["Ventana", -17, -8], ["Puerta", 84, -10]], "yaw": 165, "pitch": -14, "src": "img/6.webp", "thumb": "img/m6.webp"}]};
+const cfg={"brand": "IMS", "project": "Visita virtual", "name": "Salón · Comedor · Cocina", "image": "interior.jpg", "yaw": -13, "pitch": -6, "hfov": 100, "min": 35, "max": 110, "maxPitch": 90, "speed": 4, "inertia": 0.91, "auto": false, "hideAfter": 6500, "views": [["Salón", 98, -13], ["Comedor", -81, -19], ["Cocina", -13, -6], ["Terraza", 165, -6]], "scenes": [{"label": "Zona de día", "file": "interior.jpg", "views": [["Salón", 98, -13], ["Comedor", -81, -19], ["Cocina", -13, -6], ["Terraza", 165, -6]], "yaw": -13, "pitch": -6, "point": [0.85, 1.25, -1.7], "src": "img/0.webp", "thumb": "img/m0.webp"}, {"label": "Salón", "file": "1.jpg", "views": [["Salón", -32, -14], ["Comedor", -72, -10], ["Porche", -139, -6]], "yaw": -32, "pitch": -14, "point": [-0.55, 1.25, -3.45], "src": "img/1.webp", "thumb": "img/m1.webp"}, {"label": "Escalera", "file": "2.jpg", "views": [["Subida", 1, -5], ["Comedor", -124, -12], ["Salón", 157, -12]], "yaw": 1, "pitch": -5, "point": [0.32, 1.25, 0.25], "src": "img/2.webp", "thumb": "img/m2.webp"}, {"label": "Rellano", "file": "3.jpg", "views": [["Rellano", 164, -13], ["Puertas", 93, -10]], "yaw": 164, "pitch": -13, "point": [0.38, 4.2, 6.6], "src": "img/3.webp", "thumb": "img/m3.webp"}, {"label": "Pasillo", "file": "0.jpg", "views": [["Pasillo", 0, -6], ["Terraza", 178, -5]], "yaw": 0, "pitch": -6, "point": [-0.58, 4.2, -0.25], "src": "img/4.webp", "thumb": "img/m4.webp"}, {"label": "Sala acristalada", "file": "4.jpg", "views": [["Mampara", 6, -8], ["Butacas", 42, -26], ["Ventana", -104, -10]], "yaw": 6, "pitch": -8, "point": [2.5, 4.2, 0.1], "src": "img/5.webp", "thumb": "img/m5.webp"}, {"label": "Sala con sofá", "file": "5.jpg", "views": [["Sofá", 165, -14], ["Ventana", -17, -8], ["Puerta", 84, -10]], "yaw": 165, "pitch": -14, "point": [2.65, 4.2, 5.25], "src": "img/6.webp", "thumb": "img/m6.webp"}]};
 function engine(canvas,image){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
  if(!gl) throw Error('WebGL 2');
@@ -48,7 +48,7 @@ function engine(canvas,image){
  }
  upload(image);
  function draw(yaw,pitch,fov){
- const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2,Math.sqrt(3000000/(w*h)));
+ if(!canvas.clientWidth)return;const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2,Math.sqrt(3000000/(w*h)));
  if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
  canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);gl.viewport(0,0,canvas.width,canvas.height)}
  const rad=Math.PI/180,t=Math.tan(fov*rad/2)*Math.min(1,w/h*1.22);
@@ -57,6 +57,7 @@ function engine(canvas,image){
  }
  draw.upload=upload;return draw
 }
+
 'use strict';
 const $=q=>document.querySelector(q),canvas=$('canvas'),photo=$('img'),body=document.body,dialog=$('dialog');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),wrap=x=>((x+180)%360+360)%360-180;
@@ -150,7 +151,7 @@ function fullscreen(){
 }
 fullscreen();$('#full').hidden=!document.fullscreenEnabled;document.onfullscreenchange=fullscreen;
 onkeydown=e=>{
- if(gallery.open||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(body.classList.contains("modelMode")||gallery.open||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
  const actions={ArrowLeft:()=>go(y-12,p,f),ArrowRight:()=>go(y+12,p,f),ArrowUp:()=>go(y,Math.min(cfg.maxPitch,p+9),f),ArrowDown:()=>go(y,Math.max(-cfg.maxPitch,p-9),f),Home:home,'+':()=>zoom(-10),'=':()=>zoom(-10),'-':()=>zoom(10)};
  if(e.key===' '&&e.target.tagName!=='BUTTON')$('#play').click();
  if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]()}
@@ -174,15 +175,16 @@ gyro.onclick=async()=>{
  }catch{$('dialog div').textContent='No hay permiso para acceder al sensor.'}
 };
 function fallback(){stop();
- body.className='failed';$('aside').className='';$('aside').textContent=photo.naturalWidth?'Vista plana · El modo 360° necesita WebGL 2.':'No se pudo abrir la imagen.'
+ body.classList.remove('ready');body.classList.add('failed');$('aside').className='';$('aside').textContent=photo.naturalWidth?'Vista plana · El modo 360° necesita WebGL 2.':'No se pudo abrir la imagen.'
 }
 async function start(){
- try{await photo.decode();draw=engine(canvas,photo);body.className='ready';render();wake();setTimeout(hideHint,4100)}
+ try{await photo.decode();draw=engine(canvas,photo);body.classList.remove('failed');body.classList.add('ready');render();wake();setTimeout(hideHint,4100)}
  catch(err){console.warn(err);fallback()}
 }
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();cancelAnimationFrame(frame);frame=0;draw=null;fallback()});
 canvas.addEventListener("webglcontextrestored",start);
 onresize=render;play(auto);start();
+
 
 
 
@@ -227,3 +229,9 @@ icon('next','Panorámica siguiente','M9 5L16 12 9 19',()=>selectScene((current+1
 icon('closeGallery','Cerrar panorámicas','M6 6L18 18M6 18L18 6',()=>gallery.close());
 $('#pick').onclick=()=>{stop();gallery.showModal();$('#grid button[aria-pressed=true]').focus()};
 gallery.onclose=wake;updateScene();
+
+;(()=>{const back=document.getElementById('return'),cerrar=()=>parent.postMessage({ims:'cerrar'},location.origin);
+back.onclick=cerrar;
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!document.querySelector('dialog[open]'))cerrar()});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.ims==='escena')selectScene(e.data.i)});
+const q=new URLSearchParams(location.search).get('escena');if(q!==null&&+q>0&&+q<scenes.length)selectScene(+q)})();

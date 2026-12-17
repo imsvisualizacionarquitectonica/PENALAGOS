@@ -32,3 +32,25 @@ body.failed aside{opacity:1}.failed img{z-index:0}.failed aside{z-index:1}@media
 @media(max-width:850px){#tour{top:calc(var(--top) + 70px)}#grid{grid-template-columns:repeat(2,1fr)}#gallery{padding:14px}#grid button{font-size:13px}}
 @media(max-height:500px) and (min-width:680px){#tour{top:var(--top)}#grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:365px){#tour{top:calc(var(--top) + 66px);left:10px;transform:none}#pick{font-size:12px;padding:0 3px}}
+body.modelMode> :is(canvas,img,header,.glass,aside){display:none!important}
+#model[hidden],#return[hidden]{display:none!important}
+#model{position:fixed;inset:0;background:#e8e4dc;color:#332f29;--pad:clamp(14px,3vw,48px)}
+#model canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;outline:none}
+#title3{position:absolute;top:var(--pad);left:var(--pad);pointer-events:none;text-shadow:0 1px 5px #fff}
+#title3 span{letter-spacing:.21em;font-size:10px;font-weight:600;text-transform:uppercase}
+#title3 h1{font:normal clamp(32px,3vw,54px) Georgia;margin:5px 0;letter-spacing:-.04em}
+#model .bar{position:absolute;display:flex;background:#fffcf2e8;box-shadow:0 4px 20px #3a322419;border-radius:28px;padding:4px;backdrop-filter:blur(16px);align-items:center}
+#model button{font-size:13px;white-space:nowrap}#model button:hover{background:#dcd6c8}
+#model button[aria-pressed=true],#model .dark{background:#332f28;color:white}
+#levels{top:var(--pad);right:var(--pad)}
+#orbit{bottom:var(--pad);left:var(--pad)}
+#enter{position:absolute;right:var(--pad);bottom:var(--pad);padding:0 22px;min-height:52px;font-weight:600;font-size:15px!important}
+#enter:hover{background:#66533e!important}
+#note{position:absolute;bottom:calc(var(--pad) + 10px);left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;font-size:12px;background:#fff9;border-radius:16px;padding:6px 12px}
+#pins button{position:absolute;transform:translate(-50%,-50%);background:#372f26eb;color:#fff;padding:0 13px;border:2px solid #fff;box-shadow:0 4px 15px #16120d42;min-height:37px;min-width:37px;font-size:12px}
+#pins button:hover{background:#956641;color:white}
+#return{left:var(--pad);top:calc(var(--top) + 72px);z-index:4;padding:0 18px;font-size:13px}
+#model button:focus-visible{outline:2px solid #5b4431}
+@media(max-width:860px){#note{bottom:calc(var(--pad) + 65px);width:max-content;max-width:90vw}#levels{top:calc(var(--pad) + 72px);left:50%;right:auto;transform:translateX(-50%)}#model button{font-size:12px;padding:0 9px}#enter{font-size:12px!important;padding:0 14px}#pins span{display:none}#return{top:calc(var(--top) + 132px);left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-height:500px){#title3 h1{font-size:24px}#levels{top:12px;right:10px;left:auto;transform:none}#note{display:none}#return{top:72px;left:14px;transform:none}#model{--pad:12px}}
+body:not(.modelMode) #return{display:flex;opacity:1;pointer-events:auto}.modelMode #pins button{font-variant-numeric:tabular-nums}@media(max-width:500px){#pins button{padding:0 6px;min-width:32px;min-height:32px}#model{--pad:12px}}
